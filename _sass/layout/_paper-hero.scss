@@ -1,144 +1,73 @@
-/* ==========================================================================
-   PAPER LANDING — full-viewport hero (below masthead)
-   Medium-like reading typography: Source Serif 4 (loaded in head when paper-landing)
-   ========================================================================== */
-
-$paper-reading-font: "Source Serif 4", Charter, "Iowan Old Style", "Apple Garamond", Georgia, "Times New Roman", serif;
-
-body.paper-landing {
-  font-family: $paper-reading-font;
-  font-weight: 400;
-  font-optical-sizing: auto;
-  -webkit-font-smoothing: antialiased;
-
-  /* 代码仍用等宽 */
-  code,
-  pre,
-  kbd,
-  samp {
-    font-family: $monospace;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: $paper-reading-font;
-    font-weight: 600;
-  }
-
-  .paper-hero__title {
-    font-family: $paper-reading-font;
-    font-weight: 700;
-  }
-
-  .masthead,
-  .greedy-nav {
-    font-family: $paper-reading-font;
-  }
-
-  .page__footer,
-  .page__footer footer {
-    font-family: $paper-reading-font;
-  }
-
-  #main {
-    margin-top: 0;
-  }
-
-  #main .page {
-    @include breakpoint($large) {
-      @include full();
-      float: none;
-      margin-left: auto;
-      margin-right: auto;
-      max-width: $x-large;
-    }
-  }
-}
-
 .paper-hero {
+  min-height: 96vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  min-height: calc(100vh - #{$masthead-height});
-  margin: 0;
-  padding: 2rem 1.25rem;
-  text-align: center;
-  background-color: var(--global-bg-color);
-  border-bottom: 1px solid var(--global-border-color);
+  padding: 4rem 1.5rem 2rem;
 }
 
 .paper-hero__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 52rem;
-  margin-left: auto;
-  margin-right: auto;
+  width: min(980px, 100%);
   text-align: center;
 }
 
 .paper-hero__title {
-  margin: 0 0 0.75em;
-  font-size: $type-size-2;
-  line-height: 1.2;
-  text-align: center;
-  width: 100%;
-
-  @include breakpoint($small) {
-    font-size: $type-size-1;
-  }
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 0 0 1.25rem;
 }
 
 .paper-hero__authors {
-  margin: 0 0 0.5em;
-  font-size: $type-size-4;
-  line-height: 1.45;
-  color: var(--global-text-color);
-  text-align: center;
-  width: 100%;
-
-  p {
-    margin: 0;
-    text-align: center;
-  }
-}
-
-.paper-hero__affiliation {
-  margin: 0 0 1.25em;
-  font-size: $type-size-5;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
   line-height: 1.5;
-  color: var(--global-text-color-light);
-  text-align: center;
-  width: 100%;
-
-  p {
-    margin: 0;
-    text-align: center;
-  }
+  margin: 0 0 0.75rem;
+  color: #3a3a3a;
 }
 
-.paper-hero__actions {
+.paper-hero__affiliations {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 1.8rem;
+  color: #666;
+}
+
+.paper-hero__buttons {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  gap: 0.75rem;
   justify-content: center;
-  gap: 0.65rem;
-  margin-top: 0.25rem;
 }
 
-/* 正文区：居中栏宽（类似 Medium 阅读宽度），段落左对齐便于阅读 */
-.paper-home__content {
-  padding-top: 0.5rem;
-  box-sizing: border-box;
-  max-width: 42rem;
-  margin-left: auto;
-  margin-right: auto;
+.paper-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid #d6d6d6;
+  text-decoration: none !important;
+  font-weight: 500;
+  color: #111;
+  background: #fff;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.paper-btn:hover {
+  transform: translateY(-1px);
+  border-color: #bbb;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+}
+
+.paper-home-page .page {
+  max-width: 1400px;
+}
+
+.paper-home-content {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto 5rem;
 }

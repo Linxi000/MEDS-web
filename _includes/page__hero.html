@@ -1,30 +1,19 @@
-{% include base_path %}
+{% include base_path %} {% if page.header.image contains "://" %} {% capture
+img_path %}{{ page.header.image }}{% endcapture %} {% else %} {% capture
+img_path %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{%
+endcapture %} {% endif %} {% if page.header.cta_url contains "://" %} {% capture
+cta_path %}{{ page.header.cta_url }}{% endcapture %} {% else %} {% capture
+cta_path %}{{ page.header.cta_url | prepend: base_path }}{% endcapture %} {%
+endif %} {% if page.header.overlay_image contains "://" %} {% capture
+overlay_img_path %}{{ page.header.overlay_image }}{% endcapture %} {% elsif
+page.header.overlay_image %} {% capture overlay_img_path %}{{
+page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{%
+endcapture %} {% endif %} {% if page.header.overlay_filter contains "rgba" %} {%
+capture overlay_filter %}{{ page.header.overlay_filter }}{% endcapture %} {%
+elsif page.header.overlay_filter %} {% capture overlay_filter %}rgba(0, 0, 0, {{
+page.header.overlay_filter }}){% endcapture %} {% endif %}
 
-{% if page.header.image contains "://" %}
-  {% capture img_path %}{{ page.header.image }}{% endcapture %}
-{% else %}
-  {% capture img_path %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endcapture %}
-{% endif %}
-
-{% if page.header.cta_url contains "://" %}
-  {% capture cta_path %}{{ page.header.cta_url }}{% endcapture %}
-{% else %}
-  {% capture cta_path %}{{ page.header.cta_url | prepend: base_path }}{% endcapture %}
-{% endif %}
-
-{% if page.header.overlay_image contains "://" %}
-  {% capture overlay_img_path %}{{ page.header.overlay_image }}{% endcapture %}
-{% elsif page.header.overlay_image %}
-  {% capture overlay_img_path %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endcapture %}
-{% endif %}
-
-{% if page.header.overlay_filter contains "rgba" %}
-  {% capture overlay_filter %}{{ page.header.overlay_filter }}{% endcapture %}
-{% elsif page.header.overlay_filter %}
-  {% capture overlay_filter %}rgba(0, 0, 0, {{ page.header.overlay_filter }}){% endcapture %}
-{% endif %}
-
-<div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
+<!-- <div class="page__hero{% if page.header.overlay_color or page.header.overlay_image %}--overlay{% endif %}"
   style="{% if page.header.overlay_color %}background-color: {{ page.header.overlay_color | default: 'transparent' }};{% endif %} {% if overlay_img_path %}background-image: {% if overlay_filter %}linear-gradient({{ overlay_filter }}, {{ overlay_filter }}), {% endif %}url('{{ overlay_img_path }}');{% endif %}"
 >
   {% if page.header.overlay_color or page.header.overlay_image %}
@@ -52,4 +41,45 @@
   {% if page.header.caption %}
     <span class="page__hero-caption">{{ page.header.caption | markdownify | remove: "<p>" | remove: "</p>" }}</span>
   {% endif %}
-</div>
+</div> -->
+
+<section class="paper-hero">
+  <div class="paper-hero__inner">
+    <h1 class="paper-hero__title">
+      Memory-Enhanced Reward Shaping for Better Exploration in Mathematical
+      Reasoning
+    </h1>
+
+    <p class="paper-hero__authors">
+      Author A<sup>1</sup>, Author B<sup>1</sup>, Author C<sup>2</sup>
+    </p>
+
+    <p class="paper-hero__affiliations">
+      <sup>1</sup> Fudan University &nbsp;&nbsp; <sup>2</sup> OpenMOSS Lab
+    </p>
+
+    <div class="paper-hero__buttons">
+      <a
+        class="paper-btn"
+        href="https://arxiv.org/abs/xxxx.xxxxx"
+        target="_blank"
+        rel="noopener"
+        >arXiv</a
+      >
+      <a
+        class="paper-btn"
+        href="https://github.com/your-org/your-code"
+        target="_blank"
+        rel="noopener"
+        >Code</a
+      >
+      <a
+        class="paper-btn"
+        href="https://your-demo-link.com"
+        target="_blank"
+        rel="noopener"
+        >Demo</a
+      >
+    </div>
+  </div>
+</section>
