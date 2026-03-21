@@ -140,4 +140,25 @@ $(document).ready(function () {
     preventDefault: false,
   });
 
+  if (document.body.classList.contains("paper-landing")) {
+    const progressBar = document.querySelector(".paper-progress__bar");
+
+    if (progressBar) {
+      const updatePaperProgress = () => {
+        const scrollTop = window.scrollY || window.pageYOffset || 0;
+        const scrollable = Math.max(
+          document.documentElement.scrollHeight - window.innerHeight,
+          1
+        );
+        const progress = Math.min(Math.max(scrollTop / scrollable, 0), 1);
+        progressBar.style.transform = `scaleX(${progress})`;
+      };
+
+      updatePaperProgress();
+      window.addEventListener("scroll", updatePaperProgress, { passive: true });
+      window.addEventListener("resize", updatePaperProgress);
+      window.addEventListener("load", updatePaperProgress);
+    }
+  }
+
 });

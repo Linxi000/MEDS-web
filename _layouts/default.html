@@ -11,9 +11,14 @@ layout: compress
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 
     {% include browser-upgrade.html %}
+    {% if page.body_class == "paper-landing" %}
+      <div class="paper-progress" aria-hidden="true">
+        <div class="paper-progress__bar"></div>
+      </div>
+    {% endif %}
     {% include masthead.html %}
 
     {{ content }}
@@ -26,6 +31,29 @@ layout: compress
     </div>
 
     {% include scripts.html %}
+    {% if page.body_class == "paper-landing" %}
+      <script>
+        (() => {
+          const progressBar = document.querySelector(".paper-progress__bar");
+          if (!progressBar) return;
+
+          const updatePaperProgress = () => {
+            const scrollTop = window.scrollY || window.pageYOffset || 0;
+            const scrollable = Math.max(
+              document.documentElement.scrollHeight - window.innerHeight,
+              1
+            );
+            const progress = Math.min(Math.max(scrollTop / scrollable, 0), 1);
+            progressBar.style.transform = `scaleX(${progress})`;
+          };
+
+          updatePaperProgress();
+          window.addEventListener("scroll", updatePaperProgress, { passive: true });
+          window.addEventListener("resize", updatePaperProgress);
+          window.addEventListener("load", updatePaperProgress);
+        })();
+      </script>
+    {% endif %}
 
   </body>
 </html>

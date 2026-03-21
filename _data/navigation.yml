@@ -32,11 +32,17 @@
 #   - title: "Guide"
 #     url: /markdown/
 main:
-  - title: "Abstract"
-    url: /#abstract
+  - title: "Problem"
+    url: /#problem
+  - title: "Observation"
+    url: /#observation
   - title: "Method"
-    url: /#method
+    url: /#method-overview
   - title: "Results"
     url: /#results
+  - title: "Analysis"
+    url: /#analysis
+  - title: "Citation"
+    url: /#citation
   - title: "Code"
-    url: "https://github.com/your-org/your-code"
+    url: "https://github.com/PLACEHOLDER_REPO"

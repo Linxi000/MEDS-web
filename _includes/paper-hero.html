@@ -1,0 +1,32 @@
+{% include base_path %}
+
+<section class="paper-hero">
+  <div class="paper-hero__inner">
+    <h1 class="paper-hero__title">{{ page.title }}</h1>
+
+    {% if page.paper_authors %}
+      <div class="paper-hero__authors">{{ page.paper_authors }}</div>
+    {% endif %}
+
+    {% if page.paper_affiliation %}
+      <div class="paper-hero__affiliations">{{ page.paper_affiliation }}</div>
+    {% endif %}
+
+    {% if page.arxiv_url or page.code_url or page.demo_url or page.pdf_url %}
+      <div class="paper-hero__buttons">
+        {% if page.arxiv_url %}
+          <a class="paper-btn" href="{{ page.arxiv_url }}">arXiv</a>
+        {% endif %}
+        {% if page.code_url %}
+          <a class="paper-btn" href="{{ page.code_url }}">Code</a>
+        {% endif %}
+        {% if page.demo_url %}
+          <a class="paper-btn" href="{{ page.demo_url }}">Demo</a>
+        {% endif %}
+        {% if page.pdf_url %}
+          <a class="paper-btn" href="{{ page.pdf_url }}">PDF</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>

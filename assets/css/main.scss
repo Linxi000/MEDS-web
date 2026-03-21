@@ -8,53 +8,36 @@
    sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
  */
 
-@import "vendor/breakpoint/breakpoint", "themes",
+@import
+  "vendor/breakpoint/breakpoint",
+
+  "themes",
   "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
   "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
-  "include/mixins", "vendor/susy/susy", "layout/reset", "layout/base",
-  "include/utilities", "layout/tables", "layout/buttons", "layout/notices",
-  "layout/masthead", "layout/navigation", "layout/footer", "syntax",
-  "layout/forms", "layout/page", "layout/archive", "layout/sidebar",
-  "layout/json_cv", "vendor/font-awesome/fontawesome",
-  "vendor/font-awesome/solid", "vendor/font-awesome/brands";
 
-html,
-body {
-  font-family:
-    sohne, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color: #1a1a1a;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-}
+  "include/mixins",
+  "vendor/susy/susy",
 
-body {
-  font-size: 18px;
-  line-height: 1.7;
-  font-weight: 400;
-}
+  "layout/reset",
+  "layout/base",
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family:
-    sohne, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
+  "include/utilities",
+  "layout/tables",
+  "layout/buttons",
+  "layout/notices",
+  "layout/masthead",
+  "layout/navigation",
+  "layout/footer",
+  "syntax",
 
-.page__content p,
-.paper-home-content p {
-  margin-bottom: 1.15em;
-}
+  "layout/forms",
+  "layout/page",
+  "layout/paper-hero",
+  "layout/archive",
+  "layout/sidebar",
+  "layout/json_cv",
 
-.masthead,
-.masthead__menu-item,
-.greedy-nav a {
-  font-family:
-    sohne, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 500;
-}
+  "vendor/font-awesome/fontawesome",
+  "vendor/font-awesome/solid",
+  "vendor/font-awesome/brands"
+;
