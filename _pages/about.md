@@ -1,7 +1,7 @@
 ---
 permalink: /
 layout: paper-home
-title: "The Past Is Not Past"
+title: "The Past Is Not Past: Memory-Enhanced Dynamic Reward Shaping"
 author_profile: false
 body_class: paper-landing
 paper_authors: "作者甲，作者乙，作者丙"
