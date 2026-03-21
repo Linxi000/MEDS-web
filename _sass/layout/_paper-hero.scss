@@ -1,0 +1,81 @@
+/* ==========================================================================
+   PAPER LANDING — full-viewport hero (below masthead)
+   ========================================================================== */
+
+.paper-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: calc(100vh - #{$masthead-height});
+  margin: 0;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  background-color: var(--global-bg-color);
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.paper-hero__inner {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.paper-hero__title {
+  margin: 0 0 0.75em;
+  font-size: $type-size-2;
+  line-height: 1.2;
+  font-weight: bold;
+
+  @include breakpoint($small) {
+    font-size: $type-size-1;
+  }
+}
+
+.paper-hero__authors {
+  margin: 0 0 0.5em;
+  font-size: $type-size-4;
+  line-height: 1.45;
+  color: var(--global-text-color);
+
+  p {
+    margin: 0;
+  }
+}
+
+.paper-hero__affiliation {
+  margin: 0 0 1.25em;
+  font-size: $type-size-5;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+
+  p {
+    margin: 0;
+  }
+}
+
+.paper-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+body.paper-landing {
+  #main {
+    margin-top: 0;
+  }
+
+  #main .page {
+    @include breakpoint($large) {
+      @include full();
+      float: none;
+      max-width: $x-large;
+    }
+  }
+}
+
+.paper-home__content {
+  padding-top: 0.5rem;
+}
