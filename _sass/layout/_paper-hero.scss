@@ -1,6 +1,63 @@
 /* ==========================================================================
    PAPER LANDING — full-viewport hero (below masthead)
+   Medium-like reading typography: Source Serif 4 (loaded in head when paper-landing)
    ========================================================================== */
+
+$paper-reading-font: "Source Serif 4", Charter, "Iowan Old Style", "Apple Garamond", Georgia, "Times New Roman", serif;
+
+body.paper-landing {
+  font-family: $paper-reading-font;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+
+  /* 代码仍用等宽 */
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: $monospace;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: $paper-reading-font;
+    font-weight: 600;
+  }
+
+  .paper-hero__title {
+    font-family: $paper-reading-font;
+    font-weight: 700;
+  }
+
+  .masthead,
+  .greedy-nav {
+    font-family: $paper-reading-font;
+  }
+
+  .page__footer,
+  .page__footer footer {
+    font-family: $paper-reading-font;
+  }
+
+  #main {
+    margin-top: 0;
+  }
+
+  #main .page {
+    @include breakpoint($large) {
+      @include full();
+      float: none;
+      margin-left: auto;
+      margin-right: auto;
+      max-width: $x-large;
+    }
+  }
+}
 
 .paper-hero {
   display: flex;
@@ -16,15 +73,24 @@
 }
 
 .paper-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 52rem;
-  margin: 0 auto;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
 }
 
 .paper-hero__title {
   margin: 0 0 0.75em;
   font-size: $type-size-2;
   line-height: 1.2;
-  font-weight: bold;
+  text-align: center;
+  width: 100%;
 
   @include breakpoint($small) {
     font-size: $type-size-1;
@@ -36,9 +102,12 @@
   font-size: $type-size-4;
   line-height: 1.45;
   color: var(--global-text-color);
+  text-align: center;
+  width: 100%;
 
   p {
     margin: 0;
+    text-align: center;
   }
 }
 
@@ -47,9 +116,12 @@
   font-size: $type-size-5;
   line-height: 1.5;
   color: var(--global-text-color-light);
+  text-align: center;
+  width: 100%;
 
   p {
     margin: 0;
+    text-align: center;
   }
 }
 
@@ -62,20 +134,11 @@
   margin-top: 0.25rem;
 }
 
-body.paper-landing {
-  #main {
-    margin-top: 0;
-  }
-
-  #main .page {
-    @include breakpoint($large) {
-      @include full();
-      float: none;
-      max-width: $x-large;
-    }
-  }
-}
-
+/* 正文区：居中栏宽（类似 Medium 阅读宽度），段落左对齐便于阅读 */
 .paper-home__content {
   padding-top: 0.5rem;
+  box-sizing: border-box;
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
 }

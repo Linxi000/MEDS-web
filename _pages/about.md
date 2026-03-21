@@ -1,7 +1,7 @@
 ---
 permalink: /
 layout: paper-home
-title: "论文标题（请替换）"
+title: "The Past Is Not Past"
 author_profile: false
 body_class: paper-landing
 paper_authors: "作者甲，作者乙，作者丙"
