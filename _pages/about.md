@@ -20,10 +20,10 @@ redirect_from:
     Reinforcement learning improves reasoning models, but it also tends to reinforce the same mistakes. As training progresses, the policy can collapse into a narrow error basin: different rollouts may look diverse on the surface while repeating the same underlying failure pattern. MEDS addresses this by giving the reward function a memory. It tracks recurring error modes across training, identifies them through lightweight logit-based clustering, and applies stronger penalties to the mistakes the model keeps revisiting.
   </p>
 
-  <div class="paper-figure paper-figure--teaser">
+  <!-- <div class="paper-figure paper-figure--teaser">
     <div class="paper-figure__label">[FIGURE_PLACEHOLDER: teaser figure]</div>
     <p>A clean hero figure comparing repeated-error collapse in standard RL with broader exploration under MEDS.</p>
-  </div>
+  </div> -->
 </section>
 
 <section id="problem" class="paper-section">
@@ -36,10 +36,13 @@ redirect_from:
     This is the core problem MEDS targets: not low randomness within a single batch, but repeated logical errors across training steps.
   </p>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: problem illustration]</div>
-    <p>A two-panel timeline showing broad early exploration collapsing into a narrow repeated error mode.</p>
-  </div>
+  <figure class="paper-figure paper-figure--problem">
+    <div class="paper-figure__label">Problem Illustration</div>
+    <div class="paper-figure__media paper-figure__media--problem">
+      <img src="/images/intro_new_top.png" alt="Problem illustration" loading="lazy" />
+    </div>
+    <figcaption>A two-panel timeline showing broad early exploration collapsing into a narrow repeated error mode.</figcaption>
+  </figure>
 </section>
 
 <section id="observation" class="paper-section">
@@ -52,10 +55,13 @@ redirect_from:
     MEDS starts from a practical observation: layer-wise logits already contain useful signals about these latent reasoning patterns. By reusing representations produced during the forward pass, we can compare responses at the level of internal behavior rather than surface text. That makes it possible to recognize when the model is revisiting an old error mode and to respond immediately during training.
   </p>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: observation figure]</div>
-    <p>A small schematic showing multiple different wrong rollouts mapped into one shared error cluster.</p>
-  </div>
+  <figure class="paper-figure paper-figure--observation">
+    <div class="paper-figure__label">Observation Figure</div>
+    <div class="paper-figure__media paper-figure__media--observation">
+      <img src="/images/intro_new_bottom.png" alt="Observation figure" loading="lazy" />
+    </div>
+    <figcaption>A small schematic showing multiple different wrong rollouts mapped into one shared error cluster.</figcaption>
+  </figure>
 </section>
 
 <section id="method-overview" class="paper-section">
@@ -75,10 +81,13 @@ redirect_from:
     This turns reward shaping from a stateless score into a history-aware signal. The model is no longer only rewarded for being correct now; it is also discouraged from returning to the mistakes it has already made many times before.
   </p>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: method overview]</div>
-    <p>A simplified three-stage pipeline: logit feature extraction, memory-based clustering, and dynamic reward shaping.</p>
-  </div>
+  <figure class="paper-figure paper-figure--method">
+    <div class="paper-figure__label">Method Overview</div>
+    <div class="paper-figure__media paper-figure__media--method">
+      <img src="/images/main.png" alt="Method overview" loading="lazy" />
+    </div>
+    <figcaption>A simplified three-stage pipeline: logit feature extraction, memory-based clustering, and dynamic reward shaping.</figcaption>
+  </figure>
 </section>
 
 <section id="method-details" class="paper-section">
@@ -116,10 +125,13 @@ redirect_from:
     The method does not require a separate reward model for reasoning similarity. It reuses logits already produced during generation, adds modest clustering overhead, and preserves the standard RL training loop.
   </p>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: key components panel]</div>
-    <p>A compact card-style visual for feature extraction, memory, clustering, and penalty.</p>
-  </div>
+  <figure class="paper-figure paper-figure--components">
+    <div class="paper-figure__label">Key Components Panel</div>
+    <div class="paper-figure__media paper-figure__media--components">
+      <img src="/images/circuit_13.png" alt="Key components panel" loading="lazy" />
+    </div>
+    <figcaption>A compact card-style visual for feature extraction, memory, clustering, and penalty.</figcaption>
+  </figure>
 </section>
 
 <section id="results" class="paper-section">
@@ -138,15 +150,286 @@ redirect_from:
     The gains are not limited to one operating point: pass@k curves show that MEDS remains competitive or better across a broad sampling budget from <code>k=1</code> to <code>k=128</code>.
   </p>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: main results]</div>
-    <p>A condensed summary chart or compact table for average <code>Pass@1</code> and <code>Pass@128</code> across the three models.</p>
-  </div>
+  <figure class="paper-figure paper-figure--table">
+    <div class="paper-figure__label">Main Results</div>
+    <div class="paper-table-wrap" role="region" aria-label="Main results table" tabindex="0">
+      <table class="paper-table paper-table--results">
+        <thead>
+          <tr>
+            <th rowspan="2">Model / Method</th>
+            <th colspan="2">AIME24</th>
+            <th colspan="2">AMC23</th>
+            <th colspan="2">MATH500</th>
+            <th colspan="2">Minerva</th>
+            <th colspan="2">OlympiadBench</th>
+            <th colspan="2">Average</th>
+          </tr>
+          <tr>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="paper-table__section">
+            <th colspan="13">Qwen3-1.7B</th>
+          </tr>
+          <tr>
+            <th>Base</th>
+            <td>22.58</td>
+            <td>66.67</td>
+            <td>58.57</td>
+            <td>87.50</td>
+            <td>80.86</td>
+            <td>95.20</td>
+            <td>37.82</td>
+            <td>63.60</td>
+            <td>41.97</td>
+            <td>64.15</td>
+            <td>48.36</td>
+            <td>75.42</td>
+          </tr>
+          <tr>
+            <th>+GRPO</th>
+            <td>18.20</td>
+            <td>46.67</td>
+            <td>51.58</td>
+            <td>92.50</td>
+            <td>79.58</td>
+            <td>95.60</td>
+            <td>38.62</td>
+            <td>65.81</td>
+            <td>40.19</td>
+            <td>70.37</td>
+            <td>45.63</td>
+            <td>74.19</td>
+          </tr>
+          <tr>
+            <th>+DAPO</th>
+            <td>13.46</td>
+            <td>63.33</td>
+            <td>57.65</td>
+            <td>95.00</td>
+            <td>80.25</td>
+            <td>96.60</td>
+            <td>39.45</td>
+            <td>69.49</td>
+            <td>42.20</td>
+            <td>77.04</td>
+            <td>46.60</td>
+            <td>80.29</td>
+          </tr>
+          <tr>
+            <th>+GRPO w/ Entropy Adv</th>
+            <td>12.50</td>
+            <td>50.00</td>
+            <td>51.80</td>
+            <td>95.00</td>
+            <td>78.72</td>
+            <td>94.00</td>
+            <td>38.91</td>
+            <td>62.87</td>
+            <td>38.47</td>
+            <td>66.96</td>
+            <td>44.08</td>
+            <td>73.77</td>
+          </tr>
+          <tr class="paper-table__highlight">
+            <th>+MEDS</th>
+            <td>23.65</td>
+            <td>70.00</td>
+            <td>65.51</td>
+            <td>95.00</td>
+            <td>84.66</td>
+            <td>97.40</td>
+            <td>41.77</td>
+            <td>68.75</td>
+            <td>46.86</td>
+            <td>77.63</td>
+            <td>52.49</td>
+            <td>81.76</td>
+          </tr>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: pass@k curves]</div>
-    <p>A cleaned-up multi-panel line chart showing performance across different sampling budgets.</p>
-  </div>
+          <tr class="paper-table__section">
+            <th colspan="13">Qwen2.5-Math-7B</th>
+          </tr>
+          <tr>
+            <th>Base</th>
+            <td>6.43</td>
+            <td>56.67</td>
+            <td>19.82</td>
+            <td>92.50</td>
+            <td>30.84</td>
+            <td>96.00</td>
+            <td>6.62</td>
+            <td>63.24</td>
+            <td>9.27</td>
+            <td>70.07</td>
+            <td>14.60</td>
+            <td>75.70</td>
+          </tr>
+          <tr>
+            <th>+GRPO</th>
+            <td>23.85</td>
+            <td>66.67</td>
+            <td>70.08</td>
+            <td>97.50</td>
+            <td>84.10</td>
+            <td>96.20</td>
+            <td>39.07</td>
+            <td>73.16</td>
+            <td>42.57</td>
+            <td>73.63</td>
+            <td>51.93</td>
+            <td>81.43</td>
+          </tr>
+          <tr>
+            <th>+DAPO</th>
+            <td>32.27</td>
+            <td>70.00</td>
+            <td>72.71</td>
+            <td>97.50</td>
+            <td>85.61</td>
+            <td>96.00</td>
+            <td>43.01</td>
+            <td>75.74</td>
+            <td>44.43</td>
+            <td>75.00</td>
+            <td>55.61</td>
+            <td>82.85</td>
+          </tr>
+          <tr>
+            <th>+GRPO w/ Entropy Adv</th>
+            <td>29.74</td>
+            <td>63.33</td>
+            <td>70.64</td>
+            <td>97.50</td>
+            <td>84.50</td>
+            <td>96.20</td>
+            <td>40.68</td>
+            <td>70.96</td>
+            <td>42.57</td>
+            <td>73.63</td>
+            <td>53.63</td>
+            <td>80.32</td>
+          </tr>
+          <tr class="paper-table__highlight">
+            <th>+MEDS</th>
+            <td>34.32</td>
+            <td>76.67</td>
+            <td>74.38</td>
+            <td>97.50</td>
+            <td>86.33</td>
+            <td>96.00</td>
+            <td>42.51</td>
+            <td>74.26</td>
+            <td>44.80</td>
+            <td>75.56</td>
+            <td>56.47</td>
+            <td>84.00</td>
+          </tr>
+
+          <tr class="paper-table__section">
+            <th colspan="13">Qwen3-8B</th>
+          </tr>
+          <tr>
+            <th>Base</th>
+            <td>34.51</td>
+            <td>70.00</td>
+            <td>65.72</td>
+            <td>90.00</td>
+            <td>83.62</td>
+            <td>95.40</td>
+            <td>40.90</td>
+            <td>61.03</td>
+            <td>44.69</td>
+            <td>61.63</td>
+            <td>53.89</td>
+            <td>75.61</td>
+          </tr>
+          <tr>
+            <th>+GRPO</th>
+            <td>22.45</td>
+            <td>70.00</td>
+            <td>58.79</td>
+            <td>90.00</td>
+            <td>82.38</td>
+            <td>95.40</td>
+            <td>44.07</td>
+            <td>64.71</td>
+            <td>44.22</td>
+            <td>69.78</td>
+            <td>50.38</td>
+            <td>77.98</td>
+          </tr>
+          <tr>
+            <th>+DAPO</th>
+            <td>45.42</td>
+            <td>73.33</td>
+            <td>81.37</td>
+            <td>95.00</td>
+            <td>89.18</td>
+            <td>96.60</td>
+            <td>46.82</td>
+            <td>65.44</td>
+            <td>52.77</td>
+            <td>70.81</td>
+            <td>63.11</td>
+            <td>80.24</td>
+          </tr>
+          <tr>
+            <th>+GRPO w/ Entropy Adv</th>
+            <td>27.32</td>
+            <td>63.33</td>
+            <td>65.49</td>
+            <td>92.50</td>
+            <td>85.89</td>
+            <td>96.00</td>
+            <td>45.32</td>
+            <td>65.44</td>
+            <td>49.92</td>
+            <td>70.67</td>
+            <td>54.79</td>
+            <td>77.59</td>
+          </tr>
+          <tr class="paper-table__highlight">
+            <th>+MEDS</th>
+            <td>45.78</td>
+            <td>76.67</td>
+            <td>82.62</td>
+            <td>97.50</td>
+            <td>92.51</td>
+            <td>98.20</td>
+            <td>51.58</td>
+            <td>68.02</td>
+            <td>61.12</td>
+            <td>82.67</td>
+            <td>66.72</td>
+            <td>84.61</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>A condensed table summarizing benchmark-wide <code>Pass@1</code> and <code>Pass@128</code> across the three backbone models.</figcaption>
+
+  </figure>
+
+  <figure class="paper-figure paper-figure--passk">
+    <div class="paper-figure__label">Pass@k Curves</div>
+    <div class="paper-figure__media paper-figure__media--passk">
+      <img src="/images/passk_plot_v2.png" alt="Pass at k curves" loading="lazy" />
+    </div>
+    <figcaption>A cleaned-up multi-panel line chart showing performance across different sampling budgets.</figcaption>
+  </figure>
 </section>
 
 <section id="analysis" class="paper-section">
@@ -162,15 +445,139 @@ redirect_from:
     Better clustering quality also correlates with better downstream performance, supporting the central design choice of using logits as a practical proxy for reasoning similarity.
   </p>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: analysis visualization]</div>
-    <p>A compact diversity or eigenspectrum view showing reduced collapse into a single dominant error direction.</p>
-  </div>
+  <figure class="paper-figure paper-figure--analysis">
+    <div class="paper-figure__label">Analysis Visualization</div>
+    <div class="paper-figure__media paper-figure__media--analysis">
+      <img src="/images/cu_top1_eigen_ratio_compare_wrong.png" alt="Analysis visualization" loading="lazy" />
+    </div>
+    <figcaption>A compact diversity or eigenspectrum view showing reduced collapse into a single dominant error direction.</figcaption>
+  </figure>
 
-  <div class="paper-figure">
-    <div class="paper-figure__label">[FIGURE_PLACEHOLDER: clustering quality figure]</div>
-    <p>A small correlation plot linking better clustering signals with better downstream performance.</p>
-  </div>
+  <figure class="paper-figure paper-figure--table">
+    <div class="paper-figure__label">Clustering Quality</div>
+    <div class="paper-table-wrap" role="region" aria-label="Clustering quality ablation table" tabindex="0">
+      <table class="paper-table paper-table--ablation">
+        <thead>
+          <tr>
+            <th rowspan="2">Method</th>
+            <th colspan="2">AIME24</th>
+            <th colspan="2">AMC</th>
+            <th colspan="2">MATH500</th>
+            <th colspan="2">Minerva</th>
+            <th colspan="2">OlympiadBench</th>
+            <th colspan="2">Average</th>
+          </tr>
+          <tr>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+            <th>Pass@1</th>
+            <th>Pass@128</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>DAPO</th>
+            <td>32.27</td>
+            <td>70.00</td>
+            <td>72.71</td>
+            <td>97.50</td>
+            <td>85.61</td>
+            <td>96.00</td>
+            <td>43.01</td>
+            <td>75.74</td>
+            <td>44.43</td>
+            <td>75.00</td>
+            <td>55.61</td>
+            <td>82.85</td>
+          </tr>
+          <tr>
+            <th>MEDS-single cluster</th>
+            <td>29.70</td>
+            <td>70.00</td>
+            <td>73.60</td>
+            <td>100.00</td>
+            <td>86.60</td>
+            <td>96.80</td>
+            <td>41.20</td>
+            <td>71.69</td>
+            <td>44.60</td>
+            <td>74.52</td>
+            <td>55.14</td>
+            <td>82.60</td>
+          </tr>
+          <tr>
+            <th>MEDS-28-diff</th>
+            <td>31.88</td>
+            <td>70.00</td>
+            <td>72.34</td>
+            <td>97.50</td>
+            <td>85.80</td>
+            <td>96.00</td>
+            <td>43.38</td>
+            <td>73.53</td>
+            <td>45.48</td>
+            <td>74.37</td>
+            <td>55.78</td>
+            <td>82.28</td>
+          </tr>
+          <tr>
+            <th>MEDS-14-diff</th>
+            <td>32.40</td>
+            <td>73.33</td>
+            <td>71.64</td>
+            <td>100.00</td>
+            <td>86.40</td>
+            <td>96.60</td>
+            <td>43.01</td>
+            <td>72.43</td>
+            <td>44.15</td>
+            <td>74.52</td>
+            <td>55.52</td>
+            <td>83.38</td>
+          </tr>
+          <tr>
+            <th>MEDS-28</th>
+            <td>35.63</td>
+            <td>70.00</td>
+            <td>73.13</td>
+            <td>97.50</td>
+            <td>86.20</td>
+            <td>96.40</td>
+            <td>41.90</td>
+            <td>73.16</td>
+            <td>44.00</td>
+            <td>73.78</td>
+            <td>56.17</td>
+            <td>82.17</td>
+          </tr>
+          <tr class="paper-table__highlight">
+            <th>MEDS-14</th>
+            <td>34.32</td>
+            <td>76.67</td>
+            <td>74.38</td>
+            <td>97.50</td>
+            <td>86.33</td>
+            <td>96.00</td>
+            <td>42.51</td>
+            <td>74.26</td>
+            <td>44.80</td>
+            <td>75.56</td>
+            <td>56.47</td>
+            <td>84.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Ablation over clustering feature constructions on <code>Qwen2.5-Math-7B</code>, highlighting the last-14-layer feature choice.</figcaption>
+  </figure>
 </section>
 
 <section id="citation" class="paper-section">

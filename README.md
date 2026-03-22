@@ -59,6 +59,26 @@ When you are initially working on your website, it is very useful to be able to 
 
 If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
 
+### Windows (PowerShell)
+
+This repository now includes PowerShell entrypoints for local setup and preview:
+
+1. Install RubyInstaller `3.2.x` for Windows and reopen PowerShell.
+   You can install it with `winget install RubyInstallerTeam.RubyWithDevKit.3.2`.
+1. From the repository root, run:
+   ```powershell
+   .\scripts\setup-local.cmd
+   ```
+   This installs `bundler`, configures gems into `vendor/bundle`, and runs `bundle install`.
+1. Start the local preview server:
+   ```powershell
+   .\scripts\serve-local.cmd
+   ```
+1. Open `http://localhost:4000`.
+
+The `.cmd` wrappers call PowerShell with `-NoProfile -ExecutionPolicy Bypass`, which avoids local profile issues such as broken `conda` auto-activation.
+If `bundle install` fails while compiling native extensions, ensure RubyInstaller's MSYS2 toolchain is installed and then retry.
+
 ## Using Docker
 
 Working from a different OS, or just want to avoid installing dependencies? You can use the provided `Dockerfile` to build a container that will run the site for you if you have [Docker](https://www.docker.com/) installed.

@@ -230,14 +230,82 @@ body.paper-landing #main.paper-home-page {
 
 .paper-figure {
   margin: 1.8rem 0 0;
+  width: 100%;
+  padding: 1rem 1.05rem 1.05rem;
+  border: 1px solid rgba(138, 90, 68, 0.12);
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 247, 242, 0.82),
+    rgba(255, 255, 255, 0.98)
+  );
+  box-shadow: 0 10px 24px rgba(78, 52, 34, 0.04);
+}
+
+.paper-figure__media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid rgba(138, 90, 68, 0.05);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.paper-figure__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.45rem;
+  box-shadow: 0 6px 18px rgba(58, 40, 28, 0.05);
+}
+
+.paper-figure__media--problem img {
+  width: auto;
+  max-width: min(100%, 34rem);
+}
+
+.paper-figure__media--observation img {
+  width: auto;
+  max-width: min(100%, 31rem);
+}
+
+.paper-figure__media--method img {
+  max-width: 100%;
+}
+
+.paper-figure__media--components img {
+  max-width: 100%;
+}
+
+.paper-figure__media--passk img {
+  width: auto;
+  max-width: min(100%, 38rem);
+}
+
+.paper-figure__media--analysis img {
+  width: auto;
+  max-width: min(100%, 30rem);
+}
+
+.paper-figure--method,
+.paper-figure--components {
+  padding-bottom: 1.15rem;
+}
+
+.paper-figure--table {
+  width: min(78rem, calc(100vw - 2rem));
+  margin-left: 50%;
+  transform: translateX(-50%);
   padding: 1.15rem 1.2rem;
   border: 1px dashed #d8c8ba;
-  border-radius: 1rem;
   background: linear-gradient(
     135deg,
     rgba(250, 245, 239, 0.92),
     rgba(255, 255, 255, 0.98)
   );
+  box-shadow: 0 18px 40px rgba(78, 52, 34, 0.08);
 }
 
 .paper-figure--teaser {
@@ -256,9 +324,109 @@ body.paper-landing #main.paper-home-page {
   letter-spacing: 0.04em;
 }
 
-.paper-figure p:last-child,
+.paper-figure figcaption,
 .paper-note p:last-child {
   margin-bottom: 0;
+}
+
+.paper-figure figcaption {
+  margin-top: 0.95rem;
+  color: #5a514a;
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.paper-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.3rem;
+  border: 1px solid rgba(138, 90, 68, 0.1);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.paper-table {
+  width: 100%;
+  min-width: 58rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.paper-table th,
+.paper-table td {
+  padding: 0.8rem 0.75rem;
+  border-bottom: 1px solid #eee2d8;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.paper-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, #8a5a44, #76503d);
+  color: #fff7f0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.paper-table tbody th {
+  text-align: left;
+  white-space: nowrap;
+  color: #2f2520;
+  background: rgba(255, 251, 247, 0.72);
+}
+
+.paper-table tbody tr:last-child th,
+.paper-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.paper-table__section th {
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid #dcc8b7;
+  border-bottom: 1px solid #dcc8b7;
+  background: linear-gradient(
+    90deg,
+    rgba(138, 90, 68, 0.12),
+    rgba(138, 90, 68, 0.03)
+  );
+  color: #734b37;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paper-table__highlight th,
+.paper-table__highlight td {
+  background: linear-gradient(
+    180deg,
+    rgba(234, 245, 237, 0.92),
+    rgba(246, 252, 248, 0.96)
+  );
+  font-weight: 700;
+}
+
+.paper-table tbody tr:hover th,
+.paper-table tbody tr:hover td {
+  background: rgba(138, 90, 68, 0.05);
+}
+
+.paper-table__highlight:hover th,
+.paper-table__highlight:hover td {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 240, 230, 0.96),
+    rgba(242, 249, 245, 0.98)
+  );
+}
+
+.paper-table--ablation {
+  min-width: 70rem;
 }
 
 .paper-note {
@@ -278,4 +446,25 @@ body.paper-landing #main.paper-home-page {
   background: #171717;
   color: #f5f5f5;
   overflow-x: auto;
+}
+
+@include breakpoint(max-width $medium) {
+  .paper-figure {
+    padding: 1rem;
+  }
+
+  .paper-figure--table {
+    width: 100%;
+    margin-left: 0;
+    transform: none;
+  }
+
+  .paper-figure__media {
+    padding: 0.15rem;
+  }
+
+  .paper-table th,
+  .paper-table td {
+    padding: 0.65rem 0.6rem;
+  }
 }

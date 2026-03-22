@@ -1,0 +1,90 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+
+% Column format:
+% 2 left cols + 10 metric cols
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l c*{12}{c}}
+\toprule
+\multicolumn{1}{c}{\multirow{2}{*}{\textbf{Method}}} &
+\multicolumn{2}{c}{\textbf{AIME24}} &
+\multicolumn{2}{c}{\textbf{AMC23}} &
+\multicolumn{2}{c}{\textbf{MATH500}} &
+\multicolumn{2}{c}{\textbf{Minerva}} &
+\multicolumn{2}{c}{\textbf{OlympiadBench}} &
+\multicolumn{2}{c}{\textbf{Average}} \\
+& \textbf{pass@1} & \textbf{pass@128} &
+\textbf{pass@1} & \textbf{pass@128} &
+\textbf{pass@1} & \textbf{pass@128} &
+\textbf{pass@1} & \textbf{pass@128} &
+\textbf{pass@1} & \textbf{pass@128} &
+\textbf{pass@1}  & \textbf{pass@128} \\
+\midrule
+
+% ===================== Qwen3-1.7B =====================
+Qwen3-1.7B & \second{22.58} & \second{66.67} & \second{58.57} & 87.50 & \second{80.86} & 95.20 & 37.82 & 63.6 & 41.97 & 64.15 & \second{48.36} & 75.42 \\
+
++GRPO & 18.20 & 46.67 & 51.58 & \second{92.50} & 79.58 & 95.60 & 38.62 & 65.81 & 40.19 & 70.37 & 45.63 & 74.19 \\
+
++DAPO & 13.46 & 63.33 & 57.65 & \best{95.00} & 80.25 & \second{96.60} & \second{39.45} & \best{69.49} & \second{42.20} & \second{77.04} & 46.6 & \second{80.29} \\
+
++GRPO w/ Entropy Adv & 12.50 & 50.00 & 51.80 & \best{95.00} & 78.72 & 94.00 & 38.91 & 62.87 & 38.47 & 66.96 & 44.08 & 73.77 \\
+
+\rowcolor{gray!14}
+\textbf{+\methodname} & \best{23.65} & \best{70.00} & \best{65.51} & \best{95.00} & \best{84.66} & \best{97.40} & \best{41.77} & \second{68.75} & \best{46.86} & \best{77.63} & \best{52.49} & \best{81.76} \\
+
+\midrule
+
+% ===================== Qwen2.5-7B =====================
+Qwen2.5-Math-7B & 6.43 & 56.67 & 19.82 & \second{92.50} & 30.84 & \second{96.00} & 6.62 & 63.24 & 9.27 & 70.07 & 14.60 & 75.70 \\
+
++GRPO & 23.85 & 66.67 & 70.08 & \best{97.50} & 84.10 & \best{96.20} & 39.07 & 73.16 & 42.57 & 73.63 & 51.93 & 81.43 \\
+
++DAPO & \second{32.27} & \second{70.00} & \second{72.71} & \best{97.50} & \second{85.61} & \second{96.00} & \best{43.01} & \best{75.74} & \second{44.43} & \second{75.00} & \second{55.61} & \second{82.85} \\
+
++GRPO w/ Entropy Adv & 29.74 & 63.33 & 70.64 & \best{97.50} & 84.50 & \best{96.20} & 40.68 & 70.96 & 42.57 & 73.63 & 53.63 & 80.32 \\
+
+\rowcolor{gray!14}\textbf{+\methodname} & \best{34.32} & \best{76.67} & \best{74.38} & \best{97.50} & \best{86.33} & \second{96.00} & \second{42.51} & \second{74.26} & \best{44.80} & \best{75.56} & \best{56.47} & \best{84.00} \\
+
+\midrule
+
+% ===================== Qwen3-4B =====================
+% \multirow{5}{*}{\textbf{Qwen3-4B-Base}} 
+% & Base                  
+% & 4.95 & 50 & 24.12 & 92.5 & 40.96 & 95.2 & 13.58 & 70.59 & 19.42 & 75.11 & 20.61 & 76.68 \\
+
+% & GRPO                  
+% & 11.82 & 56.67 & 59.88 & 95 & 79.58 & 93.8 & 38.92 & 70.22 & 38.91 & 68.74 & 45.82 & 76.89 \\
+
+% & DAPO                  
+% & 9.38 & 53.33 & 46.58 & \best{97.5} & 70.3 & 97 & 27.56 & 72.06 &  &  & 38.46 & \second{79.97} \\
+
+% & GRPO w/ Entropy Adv   
+% & 6.88 & 43.33 & 58.2 & 80 & 77.08 & 91.8 & 39.77 & 66.91 & 35.66 & 64.44 & 43.52 & 69.30 \\
+
+% \rowcolor{gray!14}
+% & \textbf{\methodname} 
+% & \best{23.44} & \best{70} & \best{67.79} & \best{97.5} & \best{86.11} & \best{97.2} & \best{43.66} & \best{73.16} & \best{48.46} & \best{78.37} & \best{53.89} & \best{83.25} \\
+
+% \midrule
+
+% ===================== Qwen3-8B =====================
+Qwen3-8B & 34.51 & 70.00 & 65.72 & 90.00 & 83.62 & 95.40 & 40.90 & 61.03 & 44.69 & 61.63 & 53.89 & 75.61 \\
+
++GRPO & 22.45 & 70.00 & 58.79 & 90.00 & 82.38 & 95.40 & 44.07 & 64.71 & 44.22 & 69.78 & 50.38 & 77.98 \\
+
++DAPO & \second{45.42} & \second{73.33} & \second{81.37} & \second{95.00} & \second{89.18} & \second{96.60} & \second{46.82} & \second{65.44} & \second{52.77} & \second{70.81} & \second{63.11} & \second{80.24} \\
+
++GRPO w/ Entropy Adv & 27.32 & 63.33 & 65.49 & 92.50 & 85.89 & 96.00 & 45.32 & \second{65.44} & 49.92 & 70.67 & 54.79 & 77.59 \\
+
+\rowcolor{gray!14}\textbf{+\methodname} & \best{45.78} & \best{76.67} & \best{82.62} & \best{97.50} & \best{92.51} & \best{98.20} & \best{51.58} & \best{68.02} & \best{61.12} & \best{82.67} & \best{66.72} & \best{84.61} \\
+
+\bottomrule
+\end{tabular}
+}
+\caption{Main results on five mathematical reasoning benchmarks. Best and second-best are marked with \best{bold} and \second{underline}; \methodname{} rows are highlighted.}
+\label{tab:main_results}
+\end{table*}
